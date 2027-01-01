@@ -1,9 +1,9 @@
 TEST-com.bench.curtainsacademy.MainActivityTest.xml
 binary
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.bench.curtainsacademy.MainActivityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T13:31:07" hostname="runnervmtxfie" time="9.568">
+<testsuite name="com.bench.curtainsacademy.MainActivityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T13:41:01" hostname="ip-10-0-135-115" time="5.627">
   <properties/>
-  <testcase name="launchesShowsCatalogThenLessonsThenCalculator" classname="com.bench.curtainsacademy.MainActivityTest" time="9.568"/>
+  <testcase name="launchesShowsCatalogThenLessonsThenCalculator" classname="com.bench.curtainsacademy.MainActivityTest" time="5.627"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
