@@ -18,12 +18,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Unpack project
-        run: unzip -o project.zip -d project
+        run: unzip -o source.zip -d project
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
       - name: Build debug APK
         run: gradle -p project assembleDebug --no-daemon
+      - name: Run launch test (Robolectric)
+        run: gradle -p project testDebugUnitTest --no-daemon
       - name: Stage APK
         run: cp project/app/build/outputs/apk/debug/app-debug.apk curtains-academy-1.0.apk
       - uses: actions/upload-artifact@v4
@@ -42,3 +44,14 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+      - name: Save test report
+        if: always()
+        run: |
+          mkdir -p reports
+          { ls project/app/build/test-results/testDebugUnitTest/ 2>/dev/null; cat project/app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null; } > reports/test-report.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/test-report.txt || true
+          git commit -m "test report [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
